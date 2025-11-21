@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>步步口算训练器 - 二年级专用版</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Comic Neue', "Comic Sans MS", sans-serif;
+      background-color: #f0f9ff;
+      background-image: 
+        radial-gradient(#b3e5fc 1px, transparent 1px),
+        radial-gradient(#b3e5fc 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, #4299e1, #38b2ac);
+    }
+    
+    .btn {
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      outline: none;
+    }
+    
+    .btn-primary {
+      background-color: #4299e1;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: #3182ce;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(66, 153, 225, 0.2);
+    }
+    
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 4px rgba(66, 153, 225, 0.2);
+    }
+    
+    .btn-success {
+      background-color: #48bb78;
+      color: white;
+    }
+    
+    .btn-success:hover {
+      background-color: #38a169;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(72, 187, 120, 0.2);
+    }
+    
+    .btn-warning {
+      background-color: #f6ad55;
+      color: white;
+    }
+    
+    .btn-warning:hover {
+      background-color: #ed8936;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(246, 173, 85, 0.2);
+    }
+    
+    .btn-danger {
+      background-color: #f56565;
+      color: white;
+    }
+    
+    .btn-danger:hover {
+      background-color: #e53e3e;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(245, 101, 101, 0.2);
+    }
+    
+    .form-group {
+      margin-bottom: 18px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #2d3748;
+      font-size: 17px;
+    }
+    
+    select, input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      font-size: 16px;
+      font-family: inherit;
+    }
+    
+    select:focus, input:focus {
+      outline: none;
+      border-color: #4299e1;
+      box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px dashed #b3e5fc;
+    }
+    
+    .header h1 {
+      font-size: 32px;
+      color: #2d3748;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    
+    .header h1 i {
+      color: #4299e1;
+      font-size: 36px;
+    }
+    
+    .header p {
+      font-size: 18px;
+      color: #4a5568;
+    }
+    
+    .score-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #4a5568;
+      margin-top: 15px;
+    }
+    
+    .score-bar i {
+      color: #f6ad55;
+    }
+    
+    .question-area {
+      text-align: center;
+      font-size: 42px;
+      font-weight: bold;
+      margin: 30px 0;
+      min-height: 100px;
+      color: #2d3748;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    
+    .question-type {
+      display: inline-block;
+      background-color: #e8f4f8;
+      color: #4299e1;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    
+    .answer-input {
+      text-align: center;
+      font-size: 28px;
+      padding: 18px;
+      margin: 20px 0;
+      border: 3px solid #e2e8f0;
+    }
+    
+    .answer-input:focus {
+      border-color: #4299e1;
+      box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.15);
+    }
+    
+    .keyboard {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+    
+    .key {
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      border-radius: 12px;
+      border: none;
+      background-color: #f8f9fa;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: all 0.2s;
+      outline: none;
+    }
+    
+    .key:hover {
+      background-color: #f1f3f5;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(0,0,0,0.08);
+    }
+    
+    .key:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    .operator-key {
+      background-color: #e6fffa;
+      color: #38b2ac;
+    }
+    
+    .operator-key:hover {
+      background-color: #b2f5ea;
+    }
+    
+    .feedback {
+      text-align: center;
+      font-size: 24px;
+      margin: 25px 0;
+      font-weight: bold;
+      min-height: 35px;
+    }
+    
+    .correct {
+      color: #48bb78;
+      animation: bounce 0.5s ease;
+    }
+    
+    .wrong {
+      color: #f56565;
+      animation: shake 0.3s ease;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    
+    .hidden {
+      display: none !important;
+    }
+    
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 25px 0;
+    }
+    
+    /* 24点步骤样式 */
+    .step-container {
+      background-color: #f5fafe;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 25px 0;
+    }
+    
+    .step-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #4299e1;
+    }
+    
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 22px;
+      flex-wrap: wrap;
+    }
+    
+    .step-input {
+      flex: 1;
+      min-width: 80px;
+      padding: 12px;
+      font-size: 20px;
+      text-align: center;
+    }
+    
+    .step-operator {
+      width: 60px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    
+    /* 历史记录样式 */
+    .history-card {
+      background-color: #faf6ed;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 25px;
+    }
+    
+    .history-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #ed8936;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .history-list {
+      max-height: 200px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f2e8cf;
+      font-size: 16px;
+    }
+    
+    .history-question {
+      font-weight: bold;
+      color: #2d3748;
+    }
+    
+    .history-correct {
+      color: #48bb78;
+    }
+    
+    .history-wrong {
+      color: #f56565;
+    }
+    
+    /* 童趣装饰 */
+    .decor {
+      position: absolute;
+      z-index: 0;
+      opacity: 0.08;
+      font-size: 120px;
+    }
+    
+    .decor1 {
+      top: -30px;
+      right: -30px;
+      color: #4299e1;
+    }
+    
+    .decor2 {
+      bottom: -40px;
+      left: -30px;
+      color: #38b2ac;
+    }
+    
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .progress {
+      height: 10px;
+      background-color: #e2e8f0;
+      border-radius: 5px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+    
+    .progress-bar {
+      height: 100%;
+      background-color: #48bb78;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    
+    /* 响应式调整 */
+    @media (max-width: 768px) {
+      .question-area {
+        font-size: 34px;
+      }
+      
+      .keyboard {
+        gap: 10px;
+      }
+      
+      .key {
+        padding: 15px;
+        font-size: 20px;
+      }
+      
+      .step-item {
+        gap: 8px;
+      }
+      
+      .step-input {
+        min-width: 60px;
+        padding: 10px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 头部 -->
+    <div class="header">
+      <h1><i class="fa fa-calculator"></i> 步步口算训练器</h1>
+      <p>二年级专用 · 人教版同步 · 自动错题强化</p>
+      <div class="score-bar">
+        <i class="fa fa-star"></i>
+        <span id="score">积分: 0</span>
+        <i class="fa fa-check-circle"></i>
+        <span id="correctCount">正确: 0</span>
+      </div>
+    </div>
+
+    <!-- 答题区域（默认显示） -->
+    <div id="quiz">
+      <!-- 进度条 -->
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <!-- 普通题型 -->
+      <div class="card" id="normalCard">
+        <i class="fa fa-star decor decor1"></i>
+        <i class="fa fa-heart decor decor2"></i>
+        <div class="content">
+          <div style="text-align: center; margin-bottom: 15px;">
+            <span class="question-type" id="normalQuestionType">加减运算</span>
+          </div>
+          <div class="question-area" id="normalQuestion">25 + 17 = ?</div>
+          <input type="text" class="answer-input" id="normalAnswer" placeholder="输入答案" autofocus>
+          <div class="feedback" id="normalFeedback"></div>
+          <div class="btn-group">
+            <button id="normalResetBtn" class="btn btn-warning">
+              <i class="fa fa-eraser mr-2"></i>清空
+            </button>
+            <button id="normalSubmitBtn" class="btn btn-primary" onclick="checkNormalAnswer()">
+              <i class="fa fa-check mr-2"></i>提交
+            </button>
+            <button id="normalRetryBtn" class="btn btn-success hidden" onclick="retryNormal()">
+              <i class="fa fa-redo mr-2"></i>再答一次
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 24点题型 -->
+      <div class="card hidden" id="tfCard">
+        <i class="fa fa-diamond decor decor1"></i>
+        <i class="fa fa-star decor decor2"></i>
+        <div class="content">
+          <div style="text-align: center; margin-bottom: 15px;">
+            <span class="question-type" id="tfQuestionType">24点计算</span>
+          </div>
+          <div class="question-area" id="tfQuestion">用 3、4、6、8 凑24点</div>
+          
+          <div class="step-container">
+            <div class="step-title">📝 计算步骤（整数运算，每步都要对哦）</div>
+            <div class="step-item">
+              <input type="text" class="step-input" id="step1a" placeholder="数字" required>
+              <select class="step-operator" id="step1op" required>
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="×">×</option>
+                <option value="÷">÷</option>
+              </select>
+              <input type="text" class="step-input" id="step1b" placeholder="数字" required>
+              <span class="step-operator">=</span>
+              <input type="text" class="step-input" id="step1res" placeholder="结果" required>
+            </div>
+            <div class="step-item">
+              <input type="text" class="step-input" id="step2a" placeholder="上步结果" required>
+              <select class="step-operator" id="step2op" required>
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="×">×</option>
+                <option value="÷">÷</option>
+              </select>
+              <input type="text" class="step-input" id="step2b" placeholder="剩余数字" required>
+              <span class="step-operator">=</span>
+              <input type="text" class="step-input" id="step2res" placeholder="结果" required>
+            </div>
+            <div class="step-item">
+              <input type="text" class="step-input" id="step3a" placeholder="上步结果" required>
+              <select class="step-operator" id="step3op" required>
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="×">×</option>
+                <option value="÷">÷</option>
+              </select>
+              <input type="text" class="step-input" id="step3b" placeholder="最后数字" required>
+              <span class="step-operator">=</span>
+              <input type="text" class="step-input" id="step3res" value="24" readonly>
+            </div>
+          </div>
+          
+          <div class="feedback" id="tfFeedback"></div>
+          <div class="btn-group">
+            <button id="tfResetBtn" class="btn btn-warning" onclick="resetTF()">
+              <i class="fa fa-eraser mr-2"></i>重置
+            </button>
+            <button id="tfSubmitBtn" class="btn btn-primary" onclick="checkTFAnswer()">
+              <i class="fa fa-check mr-2"></i>确认步骤
+            </button>
+            <button id="tfRetryBtn" class="btn btn-success hidden" onclick="retryTF()">
+              <i class="fa fa-redo mr-2"></i>重新计算
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 数字键盘 -->
+      <div class="card">
+        <div style="text-align: center; margin-bottom: 15px;">
+          <h3 class="text-xl font-bold text-gray-700">🎹 数字键盘</h3>
+        </div>
+        <div class="keyboard">
+          <button class="key" onclick="appendInput('1')">1</button>
+          <button class="key" onclick="appendInput('2')">2</button>
+          <button class="key" onclick="appendInput('3')">3</button>
+          <button class="key operator-key" onclick="appendInput('+')">+</button>
+          <button class="key" onclick="appendInput('4')">4</button>
+          <button class="key" onclick="appendInput('5')">5</button>
+          <button class="key" onclick="appendInput('6')">6</button>
+          <button class="key operator-key" onclick="appendInput('-')">-</button>
+          <button class="key" onclick="appendInput('7')">7</button>
+          <button class="key" onclick="appendInput('8')">8</button>
+          <button class="key" onclick="appendInput('9')">9</button>
+          <button class="key operator-key" onclick="appendInput('×')">×</button>
+          <button class="key" onclick="appendInput('0')">0</button>
+          <button class="key operator-key" onclick="deleteInput()">删除</button>
+          <button class="key operator-key" onclick="clearInput()">清空</button>
+          <button class="key operator-key" onclick="submitAnswer()">=</button>
+        </div>
+      </div>
+
+      <!-- 历史记录 -->
+      <div class="history-card">
+        <div class="history-title">
+          <i class="fa fa-history"></i> 答题记录
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="history-item">
+            <span class="history-question">暂无答题记录</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 操作按钮 -->
+      <div style="text-align: center; margin-top: 20px;">
+        <button id="endBtn" class="btn btn-danger" onclick="endTraining()">
+          <i class="fa fa-stop mr-2"></i>结束训练
+        </button>
+      </div>
+    </div>
+
+    <!-- 训练结果 -->
+    <div id="result" class="card hidden">
+      <i class="fa fa-trophy decor decor1"></i>
+      <i class="fa fa-star decor decor2"></i>
+      <div class="content">
+        <h2 class="text-30px font-bold mb-8 text-center text-gray-800">🎉 训练完成！</h2>
+        <div style="text-align: center; font-size: 22px; line-height: 3; max-width: 500px; margin: 0 auto;">
+          <p>总题数：<span id="totalQ">0</span> 题</p>
+          <p>正确数：<span id="correctQ">0</span> 题</p>
+          <p>正确率：<span id="correctRate">0%</span></p>
+          <p>总积分：<span id="totalScore">0</span> 分</p>
+          <p>需加强：<span id="weakType">无</span></p>
+        </div>
+        <div style="text-align: center; margin-top: 35px;">
+          <button id="restartBtn" class="btn btn-primary" onclick="restartTraining()">
+            <i class="fa fa-redo mr-2"></i>再来一次
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 全局状态（确保所有函数可访问）
+    let state = {
+      isTraining: true,
+      currentType: '', // addition/subtraction/multiplication/division/mixed/smart/twentyFour
+      currentQuestion: null,
+      questionCount: 0,
+      totalQuestions: 15,
+      correctCount: 0,
+      score: 0,
+      wrongTypes: {},
+      wrongQuestions: [],
+      retryCount: 0,
+      maxRetry: 1,
+      history: []
+    };
+
+    // 二年级难度配置
+    const difficulty = {
+      addition: { min: 1, max: 100, carry: true },
+      subtraction: { min: 1, max: 100, borrow: true },
+      multiplication: { min: 1, max: 9 },
+      division: { min: 1, max: 81 },
+      mixed: { ops: ['+', '-', '×', '÷'], min: 1, max: 100, priority: true },
+      smart: { types: ['凑十法', '破十法', '乘法口诀', '连加连减巧算'] },
+      twentyFour: { min: 1, max: 10 }
+    };
+
+    // DOM元素缓存（直接通过ID获取，避免查询失败）
+    const els = {
+      // 页面容器
+      quiz: document.getElementById('quiz'),
+      result: document.getElementById('result'),
+      
+      // 普通题型
+      normalCard: document.getElementById('normalCard'),
+      normalQuestionType: document.getElementById('normalQuestionType'),
+      normalQuestion: document.getElementById('normalQuestion'),
+      normalAnswer: document.getElementById('normalAnswer'),
+      normalFeedback: document.getElementById('normalFeedback'),
+      normalSubmitBtn: document.getElementById('normalSubmitBtn'),
+      normalRetryBtn: document.getElementById('normalRetryBtn'),
+      
+      // 24点题型
+      tfCard: document.getElementById('tfCard'),
+      tfQuestion: document.getElementById('tfQuestion'),
+      tfFeedback: document.getElementById('tfFeedback'),
+      step1a: document.getElementById('step1a'),
+      step1b: document.getElementById('step1b'),
+      step1op: document.getElementById('step1op'),
+      step1res: document.getElementById('step1res'),
+      step2a: document.getElementById('step2a'),
+      step2b: document.getElementById('step2b'),
+      step2op: document.getElementById('step2op'),
+      step2res: document.getElementById('step2res'),
+      step3a: document.getElementById('step3a'),
+      step3b: document.getElementById('step3b'),
+      step3op: document.getElementById('step3op'),
+      step3res: document.getElementById('step3res'),
+      tfSubmitBtn: document.getElementById('tfSubmitBtn'),
+      tfRetryBtn: document.getElementById('tfRetryBtn'),
+      
+      // 统计和进度
+      score: document.getElementById('score'),
+      correctCount: document.getElementById('correctCount'),
+      progressBar: document.getElementById('progressBar'),
+      historyList: document.getElementById('historyList'),
+      totalQ: document.getElementById('totalQ'),
+      correctQ: document.getElementById('correctQ'),
+      correctRate: document.getElementById('correctRate'),
+      totalScore: document.getElementById('totalScore'),
+      weakType: document.getElementById('weakType')
+    };
+
+    // 页面加载完成立即初始化（确保100%启动）
+    window.onload = function() {
+      console.log('页面完全加载，初始化训练！');
+      initTraining();
+      console.log('训练初始化完成，提交按钮已绑定点击事件！');
+    };
+
+    // 初始化训练
+    function initTraining() {
+      // 重置状态
+      state.questionCount = 0;
+      state.correctCount = 0;
+      state.score = 0;
+      state.wrongTypes = {};
+      state.wrongQuestions = [];
+      state.history = [];
+      state.retryCount = 0;
+      
+      // 更新初始UI
+      els.score.textContent = `积分: ${state.score}`;
+      els.correctCount.textContent = `正确: ${state.correctCount}`;
+      updateHistory();
+      updateProgress();
+      
+      // 生成第一题
+      nextQuestion();
+      
+      // 输入框自动聚焦
+      els.normalAnswer.focus();
+    }
+
+    // 选择下一题题型
+    function selectQuestionType() {
+      // 错题强化
+      if (state.wrongQuestions.length > 0 && Math.random() > 0.3) {
+        const wrongQ = state.wrongQuestions[Math.floor(Math.random() * state.wrongQuestions.length)];
+        return wrongQ.type;
+      }
+      
+      // 所有题型随机
+      const allTypes = [
+        'addition', 'subtraction', 'multiplication', 'division',
+        'mixed', 'smart', 'twentyFour'
+      ];
+      
+      // 错误题型加权
+      const weightedTypes = [];
+      allTypes.forEach(type => {
+        const weight = state.wrongTypes[type] || 1;
+        for (let i = 0; i < weight; i++) {
+          weightedTypes.push(type);
+        }
+      });
+      
+      return weightedTypes[Math.floor(Math.random() * weightedTypes.length)];
+    }
+
+    // 生成下一题
+    function nextQuestion() {
+      state.questionCount++;
+      state.retryCount = 0;
+      
+      if (state.questionCount > state.totalQuestions) {
+        endTraining();
+        return;
+      }
+      
+      // 选择题型
+      state.currentType = selectQuestionType();
+      
+      // 隐藏所有卡片
+      els.normalCard.classList.add('hidden');
+      els.tfCard.classList.add('hidden');
+      
+      // 生成对应题型题目
+      switch(state.currentType) {
+        case 'addition':
+          generateAddition();
+          break;
+        case 'subtraction':
+          generateSubtraction();
+          break;
+        case 'multiplication':
+          generateMultiplication();
+          break;
+        case 'division':
+          generateDivision();
+          break;
+        case 'mixed':
+          generateMixed();
+          break;
+        case 'smart':
+          generateSmart();
+          break;
+        case 'twentyFour':
+          generate24Point();
+          break;
+      }
+      
+      updateProgress();
+    }
+
+    // 生成加法题
+    function generateAddition() {
+      els.normalCard.classList.remove('hidden');
+      els.normalQuestionType.textContent = '加减运算（加法）';
+      
+      const a = Math.floor(Math.random() * 90) + 10;
+      const b = Math.floor(Math.random() * (100 - a)) + 1;
+      const ans = a + b;
+      
+      state.currentQuestion = {
+        type: 'addition',
+        text: `${a} + ${b} = ?`,
+        answer: ans.toString()
+      };
+      
+      els.normalQuestion.textContent = state.currentQuestion.text;
+      els.normalAnswer.value = '';
+      els.normalFeedback.textContent = '';
+      els.normalSubmitBtn.classList.remove('hidden');
+      els.normalRetryBtn.classList.add('hidden');
+      els.normalAnswer.focus();
+    }
+
+    // 生成减法题
+    function generateSubtraction() {
+      els.normalCard.classList.remove('hidden');
+      els.normalQuestionType.textContent = '加减运算（减法）';
+      
+      let a = Math.floor(Math.random() * 90) + 10;
+      let b = Math.floor(Math.random() * a) + 1;
+      
+      // 确保有退位
+      while (a % 10 >= b % 10 && Math.floor(a / 10) > Math.floor(b / 10)) {
+        b = Math.floor(Math.random() * a) + 1;
+      }
+      
+      const ans = a - b;
+      
+      state.currentQuestion = {
+        type: 'subtraction',
+        text: `${a} - ${b} = ?`,
+        answer: ans.toString()
+      };
+      
+      els.normalQuestion.textContent = state.currentQuestion.text;
+      els.normalAnswer.value = '';
+      els.normalFeedback.textContent = '';
+      els.normalSubmitBtn.classList.remove('hidden');
+      els.normalRetryBtn.classList.add('hidden');
+      els.normalAnswer.focus();
+    }
+
+    // 生成乘法题
+    function generateMultiplication() {
+      els.normalCard.classList.remove('hidden');
+      els.normalQuestionType.textContent = '乘除运算（乘法）';
+      
+      const a = Math.floor(Math.random() * 9) + 1;
+      const b = Math.floor(Math.random() * 9) + 1;
+      const ans = a * b;
+      
+      state.currentQuestion = {
+        type: 'multiplication',
+        text: `${a} × ${b} = ?`,
+        answer: ans.toString()
+      };
+      
+      els.normalQuestion.textContent = state.currentQuestion.text;
+      els.normalAnswer.value = '';
+      els.normalFeedback.textContent = '';
+      els.normalSubmitBtn.classList.remove('hidden');
+      els.normalRetryBtn.classList.add('hidden');
+      els.normalAnswer.focus();
+    }
+
+    // 生成除法题
+    function generateDivision() {
+      els.normalCard.classList.remove('hidden');
+      els.normalQuestionType.textContent = '乘除运算（除法）';
+      
+      const divisor = Math.floor(Math.random() * 9) + 1;
+      const quotient = Math.floor(Math.random() * 9) + 1;
+      const dividend = divisor * quotient;
+      const ans = quotient;
+      
+      state.currentQuestion = {
+        type: 'division',
+        text: `${dividend} ÷ ${divisor} = ?`,
+        answer: ans.toString()
+      };
+      
+      els.normalQuestion.textContent = state.currentQuestion.text;
+      els.normalAnswer.value = '';
+      els.normalFeedback.textContent = '';
+      els.normalSubmitBtn.classList.remove('hidden');
+      els.normalRetryBtn.classList.add('hidden');
+      els.normalAnswer.focus();
+    }
+
+    // 生成混合运算题
+    function generateMixed() {
+      els.normalCard.classList.remove('hidden');
+      els.normalQuestionType.textContent = '混合运算';
+      
+      const op1 = ['+', '-'][Math.floor(Math.random() * 2)];
+      const op2 = ['×', '÷'][Math.floor(Math.random() * 2)];
+      
+      const a = Math.floor(Math.random() * 10) + 1;
+      const b = Math.floor(Math.random() * 9) + 1;
+      const c = Math.floor(Math.random() * 9) + 1;
+      
+      let text, ans;
+      
+      if (op2 === '÷') {
+        const product = b * c;
+        text = `${a} ${op1} ${product} ÷ ${b} = ?`;
+        ans = op1 === '+' ? a + (product / b) : a - (product / b);
+      } else {
+        text = `${a} ${op1} ${b} ${op2} ${c} = ?`;
+        const part2 = op2 === '×' ? b * c : b + c;
+        ans = op1 === '+' ? a + part2 : a - part2;
+      }
+      
+      state.currentQuestion = {
+        type: 'mixed',
+        text: text,
+        answer: ans.toString()
+      };
+      
+      els.normalQuestion.textContent = state.currentQuestion.text;
+      els.normalAnswer.value = '';
+      els.normalFeedback.textContent = '';
+      els.normalSubmitBtn.classList.remove('hidden');
+      els.normalRetryBtn.classList.add('hidden');
+      els.normalAnswer.focus();
+    }
+
+    // 生成巧算题
+    function generateSmart() {
+      els.normalCard.classList.remove('hidden');
+      const smartTypes = difficulty.smart.types;
+      const type = smartTypes[Math.floor(Math.random() * smartTypes.length)];
+      els.normalQuestionType.textContent = `巧算（${type}）`;
+      
+      let text, ans;
+      
+      switch(type) {
+        case '凑十法':
+          const num = Math.floor(Math.random() * 5) + 6;
+          const comp = 10 - num;
+          const add = Math.floor(Math.random() * comp) + 1;
+          text = `${num} + ${add} = ?`;
+          ans = num + add;
+          break;
+        case '破十法':
+          const min = Math.floor(Math.random() * 10) + 11;
+          const sub = Math.floor(Math.random() * 9) + 2;
+          text = `${min} - ${sub} = ?`;
+          ans = min - sub;
+          break;
+        case '乘法口诀':
+          const m1 = Math.floor(Math.random() * 9) + 1;
+          const m2 = Math.floor(Math.random() * 9) + 1;
+          text = `${m1} × ${m2} = ?`;
+          ans = m1 * m2;
+          break;
+        case '连加连减巧算':
+          const n1 = Math.floor(Math.random() * 10) + 1;
+          const n2 = Math.floor(Math.random() * 10) + 1;
+          const n3 = n1 + n2;
+          text = `${n1} + ${n2} + ${n3} = ?`;
+          ans = n1 + n2 + n3;
+          break;
+      }
+      
+      state.currentQuestion = {
+        type: 'smart',
+        text: text,
+        answer: ans.toString()
+      };
+      
+      els.normalQuestion.textContent = state.currentQuestion.text;
+      els.normalAnswer.value = '';
+      els.normalFeedback.textContent = '';
+      els.normalSubmitBtn.classList.remove('hidden');
+      els.normalRetryBtn.classList.add('hidden');
+      els.normalAnswer.focus();
+    }
+
+    // 生成24点题
+    function generate24Point() {
+      els.tfCard.classList.remove('hidden');
+      
+      let nums, hasSolution;
+      
+      // 生成有解的4个数字
+      do {
+        nums = [
+          Math.floor(Math.random() * 10) + 1,
+          Math.floor(Math.random() * 10) + 1,
+          Math.floor(Math.random() * 10) + 1,
+          Math.floor(Math.random() * 10) + 1
+        ];
+        hasSolution = check24PointSolution(nums);
+      } while (!hasSolution);
+      
+      state.currentQuestion = {
+        type: 'twentyFour',
+        text: `用 ${nums.join('、')} 凑24点`,
+        nums: nums
+      };
+      
+      els.tfQuestion.textContent = state.currentQuestion.text;
+      resetTF();
+      els.tfFeedback.textContent = '';
+      els.tfSubmitBtn.classList.remove('hidden');
+      els.tfRetryBtn.classList.add('hidden');
+      els.step1a.focus();
+    }
+
+    // 检查24点是否有解
+    function check24PointSolution(nums) {
+      const ops = ['+', '-', '×', '÷'];
+      
+      function calc(arr) {
+        if (arr.length === 1) return Math.abs(arr[0] - 24) < 0.001;
+        
+        for (let i = 0; i < arr.length; i++) {
+          for (let j = 0; j < arr.length; j++) {
+            if (i === j) continue;
+            
+            const rest = arr.filter((_, idx) => idx !== i && idx !== j);
+            for (const op of ops) {
+              let res;
+              switch(op) {
+                case '+': res = arr[i] + arr[j]; break;
+                case '-': res = arr[i] - arr[j]; break;
+                case '×': res = arr[i] * arr[j]; break;
+                case '÷': 
+                  if (arr[j] === 0 || arr[i] % arr[j] !== 0) continue;
+                  res = arr[i] / arr[j];
+                  break;
+              }
+              if (calc([...rest, res])) return true;
+            }
+          }
+        }
+        return false;
+      }
+      
+      return calc(nums);
+    }
+
+    // 普通题型提交答案（直接全局函数，确保调用）
+    function checkNormalAnswer() {
+      console.log('普通题型提交触发！');
+      
+      const userAns = els.normalAnswer.value.trim();
+      const correctAns = state.currentQuestion.answer;
+      const isCorrect = userAns === correctAns;
+      
+      if (isCorrect) {
+        // 正确处理
+        state.correctCount++;
+        const score = state.currentType === 'mixed' || state.currentType === 'smart' ? 15 : 10;
+        state.score += score;
+        
+        els.normalFeedback.textContent = `✅ 回答正确！+${score}分`;
+        els.normalFeedback.className = 'feedback correct';
+        els.normalSubmitBtn.classList.add('hidden');
+        
+        // 记录历史
+        addHistory(state.currentQuestion.text, userAns, true);
+        
+        // 更新UI
+        els.score.textContent = `积分: ${state.score}`;
+        els.correctCount.textContent = `正确: ${state.correctCount}`;
+        
+        // 跳转下一题
+        setTimeout(nextQuestion, 1000);
+      } else {
+        // 错误处理
+        if (state.retryCount < state.maxRetry) {
+          els.normalFeedback.textContent = '❌ 答错了，再试试！';
+          els.normalFeedback.className = 'feedback wrong';
+          els.normalSubmitBtn.classList.add('hidden');
+          els.normalRetryBtn.classList.remove('hidden');
+          state.retryCount++;
+          els.normalAnswer.focus();
+        } else {
+          els.normalFeedback.textContent = '❌ 继续加油！';
+          els.normalFeedback.className = 'feedback wrong';
+          els.normalSubmitBtn.classList.add('hidden');
+          
+          // 记录错题
+          state.wrongTypes[state.currentType] = (state.wrongTypes[state.currentType] || 0) + 1;
+          state.wrongQuestions.push(state.currentQuestion);
+          
+          // 记录历史
+          addHistory(state.currentQuestion.text, userAns, false);
+          
+          // 跳转下一题
+          setTimeout(nextQuestion, 1000);
+        }
+      }
+    }
+
+    // 24点提交答案（直接全局函数，确保调用）
+    function checkTFAnswer() {
+      console.log('24点提交触发！');
+      
+      // 获取步骤数据
+      const s1a = parseInt(els.step1a.value.trim()) || 0;
+      const s1b = parseInt(els.step1b.value.trim()) || 0;
+      const s1op = els.step1op.value;
+      const s1res = parseInt(els.step1res.value.trim()) || 0;
+      
+      const s2a = parseInt(els.step2a.value.trim()) || 0;
+      const s2b = parseInt(els.step2b.value.trim()) || 0;
+      const s2op = els.step2op.value;
+      const s2res = parseInt(els.step2res.value.trim()) || 0;
+      
+      const s3a = parseInt(els.step3a.value.trim()) || 0;
+      const s3b = parseInt(els.step3b.value.trim()) || 0;
+      const s3op = els.step3op.value;
+      const s3res = parseInt(els.step3res.value.trim()) || 0;
+      
+      // 验证完整性
+      if (!els.step1a.value || !els.step1b.value || !els.step1res.value ||
+          !els.step2a.value || !els.step2b.value || !els.step2res.value ||
+          !els.step3a.value || !els.step3b.value) {
+        els.tfFeedback.textContent = '❌ 请填写完整所有步骤！';
+        els.tfFeedback.className = 'feedback wrong';
+        return;
+      }
+      
+      // 验证数字使用正确
+      const usedNums = [s1a, s1b, s2b, s3b].sort((a,b) => a-b);
+      const targetNums = state.currentQuestion.nums.sort((a,b) => a-b);
+      if (JSON.stringify(usedNums) !== JSON.stringify(targetNums)) {
+        els.tfFeedback.textContent = `❌ 请使用题目给出的数字：${targetNums.join('、')}`;
+        els.tfFeedback.className = 'feedback wrong';
+        return;
+      }
+      
+      // 计算每步结果
+      const calc = (a, b, op) => {
+        switch(op) {
+          case '+': return a + b;
+          case '-': return a - b;
+          case '×': return a * b;
+          case '÷': return b !== 0 && a % b === 0 ? a / b : NaN;
+          default: return NaN;
+        }
+      };
+      
+      const s1Calc = calc(s1a, s1b, s1op);
+      const s2Calc = calc(s2a, s2b, s2op);
+      const s3Calc = calc(s3a, s3b, s3op);
+      
+      // 验证步骤正确
+      const s1Ok = !isNaN(s1Calc) && s1Calc === s1res;
+      const s2Ok = !isNaN(s2Calc) && s2Calc === s2res && s2a === s1res;
+      const s3Ok = !isNaN(s3Calc) && s3Calc === s3res && s3a === s2res && s3res === 24;
+      
+      if (s1Ok && s2Ok && s3Ok) {
+        // 正确处理
+        state.correctCount++;
+        state.score += 30;
+        
+        els.tfFeedback.textContent = '✅ 步骤完全正确！太棒了！+30分';
+        els.tfFeedback.className = 'feedback correct';
+        els.tfSubmitBtn.classList.add('hidden');
+        
+        // 记录历史
+        addHistory(state.currentQuestion.text, '步骤正确', true);
+        
+        // 更新UI
+        els.score.textContent = `积分: ${state.score}`;
+        els.correctCount.textContent = `正确: ${state.correctCount}`;
+        
+        // 跳转下一题
+        setTimeout(nextQuestion, 1000);
+      } else {
+        // 错误处理
+        if (state.retryCount < state.maxRetry) {
+          let msg = '❌ 步骤有误：';
+          if (!s1Ok) msg += '第一步错误 ';
+          if (!s2Ok) msg += '第二步错误 ';
+          if (!s3Ok) msg += '第三步错误';
+          
+          els.tfFeedback.textContent = msg;
+          els.tfFeedback.className = 'feedback wrong';
+          els.tfSubmitBtn.classList.add('hidden');
+          els.tfRetryBtn.classList.remove('hidden');
+          state.retryCount++;
+          
+          // 聚焦错误步骤
+          if (!s1Ok) els.step1a.focus();
+          else if (!s2Ok) els.step2a.focus();
+          else els.step3a.focus();
+        } else {
+          els.tfFeedback.textContent = '❌ 换种方法试试！';
+          els.tfFeedback.className = 'feedback wrong';
+          els.tfSubmitBtn.classList.add('hidden');
+          
+          // 记录错题
+          state.wrongTypes[state.currentType] = (state.wrongTypes[state.currentType] || 0) + 1;
+          state.wrongQuestions.push(state.currentQuestion);
+          
+          // 记录历史
+          addHistory(state.currentQuestion.text, '步骤错误', false);
+          
+          // 跳转下一题
+          setTimeout(nextQuestion, 1000);
+        }
+      }
+    }
+
+    // 数字键盘输入
+    function appendInput(val) {
+      if (state.currentType !== 'twentyFour') {
+        els.normalAnswer.value += val;
+        els.normalAnswer.focus();
+      } else {
+        const active = document.activeElement;
+        if (active.classList.contains('step-input') && active.id !== 'step3res') {
+          active.value += val;
+        }
+      }
+    }
+
+    // 删除输入
+    function deleteInput() {
+      if (state.currentType !== 'twentyFour') {
+        els.normalAnswer.value = els.normalAnswer.value.slice(0, -1);
+        els.normalAnswer.focus();
+      } else {
+        const active = document.activeElement;
+        if (active.classList.contains('step-input') && active.id !== 'step3res') {
+          active.value = active.value.slice(0, -1);
+        }
+      }
+    }
+
+    // 清空输入
+    function clearInput() {
+      if (state.currentType !== 'twentyFour') {
+        els.normalAnswer.value = '';
+        els.normalAnswer.focus();
+      } else {
+        const active = document.activeElement;
+        if (active.classList.contains('step-input') && active.id !== 'step3res') {
+          active.value = '';
+        }
+      }
+    }
+
+    // 等号提交
+    function submitAnswer() {
+      if (state.currentType === 'twentyFour') {
+        checkTFAnswer();
+      } else {
+        checkNormalAnswer();
+      }
+    }
+
+    // 重置普通题型
+    function retryNormal() {
+      els.normalAnswer.value = '';
+      els.normalFeedback.textContent = '';
+      els.normalSubmitBtn.classList.remove('hidden');
+      els.normalRetryBtn.classList.add('hidden');
+      state.retryCount = 0;
+      els.normalAnswer.focus();
+    }
+
+    // 重置24点题型
+    function resetTF() {
+      els.step1a.value = '';
+      els.step1b.value = '';
+      els.step1res.value = '';
+      els.step2a.value = '';
+      els.step2b.value = '';
+      els.step2res.value = '';
+      els.step3a.value = '';
+      els.step3b.value = '';
+      els.tfFeedback.textContent = '';
+      els.step1a.focus();
+    }
+
+    // 重试24点题型
+    function retryTF() {
+      resetTF();
+      els.tfSubmitBtn.classList.remove('hidden');
+      els.tfRetryBtn.classList.add('hidden');
+      state.retryCount = 0;
+    }
+
+    // 添加历史记录
+    function addHistory(question, answer, isCorrect) {
+      state.history.push({
+        question,
+        answer,
+        isCorrect,
+        time: new Date().toLocaleTimeString()
+      });
+      updateHistory();
+    }
+
+    // 更新历史记录UI
+    function updateHistory() {
+      if (state.history.length === 0) {
+        els.historyList.innerHTML = '<div class="history-item"><span class="history-question">暂无答题记录</span></div>';
+        return;
+      }
+      
+      const recent = state.history.slice(-10);
+      els.historyList.innerHTML = '';
+      
+      recent.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'history-item';
+        el.innerHTML = `
+          <span class="history-question">${item.question}</span>
+          <span class="${item.isCorrect ? 'history-correct' : 'history-wrong'}">
+            ${item.isCorrect ? '✅ 正确' : '❌ 错误'} · ${item.answer} · ${item.time}
+          </span>
+        `;
+        els.historyList.appendChild(el);
+      });
+      
+      els.historyList.scrollTop = els.historyList.scrollHeight;
+    }
+
+    // 更新进度条
+    function updateProgress() {
+      const progress = (state.questionCount / state.totalQuestions) * 100;
+      els.progressBar.style.width = `${progress}%`;
+    }
+
+    // 结束训练
+    function endTraining() {
+      state.isTraining = false;
+      
+      const correctRate = state.questionCount > 0 ? Math.round((state.correctCount / state.questionCount) * 100) : 0;
+      const typeMap = {
+        'addition': '加法',
+        'subtraction': '减法',
+        'multiplication': '乘法',
+        'division': '除法',
+        'mixed': '混合运算',
+        'smart': '巧算',
+        'twentyFour': '24点'
+      };
+      
+      // 找出薄弱题型
+      let weakType = '无';
+      let maxWrong = 0;
+      Object.entries(state.wrongTypes).forEach(([type, count]) => {
+        if (count > maxWrong) {
+          maxWrong = count;
+          weakType = typeMap[type];
+        }
+      });
+      
+      // 更新结果UI
+      els.totalQ.textContent = state.questionCount;
+      els.correctQ.textContent = state.correctCount;
+      els.correctRate.textContent = `${correctRate}%`;
+      els.totalScore.textContent = state.score;
+      els.weakType.textContent = weakType;
+      
+      // 切换页面
+      els.quiz.classList.add('hidden');
+      els.result.classList.remove('hidden');
+    }
+
+    // 重新训练
+    function restartTraining() {
+      els.result.classList.add('hidden');
+      els.quiz.classList.remove('hidden');
+      initTraining();
+    }
+  </script>
+</body>
+</html>
